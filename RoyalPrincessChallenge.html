@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ The Royal Princess Challenge ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fairy: ['"Cinzel Decorative"', 'serif'],
+            tale: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Playfair Display', serif; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(200,180,220,0.3); }
+    ::-webkit-scrollbar-thumb { background: #d97706; border-radius: 3px; }
+
+    @keyframes sparkle-twinkle {
+      0%,100% { opacity:0; transform:scale(0) rotate(0deg); }
+      50% { opacity:1; transform:scale(1) rotate(180deg); }
+    }
+    @keyframes fairy-float {
+      0%,100% { transform:translateY(0px) rotate(-2deg); }
+      50% { transform:translateY(-22px) rotate(2deg); }
+    }
+    @keyframes shimmer-slide {
+      0% { background-position:-250% center; }
+      100% { background-position:250% center; }
+    }
+    @keyframes magic-glow-light {
+      0%,100% { box-shadow:0 4px 15px rgba(217,119,6,0.3), 0 0 30px rgba(217,119,6,0.15), inset 0 1px 0 rgba(255,255,255,0.8); }
+      50% { box-shadow:0 6px 30px rgba(217,119,6,0.5), 0 0 60px rgba(217,119,6,0.3), inset 0 1px 0 rgba(255,255,255,0.9); }
+    }
+    @keyframes border-shimmer {
+      0%,100% { border-color:rgba(217,119,6,0.5); }
+      50% { border-color:rgba(217,119,6,1); }
+    }
+    @keyframes star-drift {
+      0% { transform:translateY(0) rotate(0deg); opacity:0; }
+      5% { opacity:1; }
+      95% { opacity:1; }
+      100% { transform:translateY(-105vh) rotate(720deg); opacity:0; }
+    }
+    @keyframes cursor-fade {
+      0% { opacity:.9; transform:translate(-50%,-50%) scale(1); }
+      100% { opacity:0; transform:translate(-50%,-50%) scale(0); }
+    }
+    @keyframes book-enter {
+      0% { opacity:0; transform:scale(.94) translateY(16px); }
+      100% { opacity:1; transform:scale(1) translateY(0); }
+    }
+    @keyframes title-reveal {
+      0% { opacity:0; letter-spacing:.2em; transform:translateY(-12px); }
+      100% { opacity:1; letter-spacing:normal; transform:translateY(0); }
+    }
+    @keyframes shake {
+      0%,100% { transform:translateX(0); }
+      20% { transform:translateX(-7px); }
+      40% { transform:translateX(7px); }
+      60% { transform:translateX(-5px); }
+      80% { transform:translateX(5px); }
+    }
+    @keyframes correct-pop {
+      0% { transform:scale(1); }
+      30% { transform:scale(1.04); }
+      70% { transform:scale(.98); }
+      100% { transform:scale(1); }
+    }
+    @keyframes firework {
+      0% { transform:translate(-50%,-50%) scale(0); opacity:1; }
+      100% { transform:translate(calc(-50% + var(--fx)),calc(-50% + var(--fy))) scale(1); opacity:0; }
+    }
+    @keyframes wand-shimmer {
+      0%,100% { filter:drop-shadow(0 0 4px rgba(217,119,6,.6)); }
+      50% { filter:drop-shadow(0 0 12px rgba(217,119,6,1)) drop-shadow(0 0 22px rgba(251,191,36,.7)); }
+    }
+    @keyframes castle-float {
+      0%,100% { transform:translateY(0); filter:drop-shadow(0 4px 20px rgba(139,92,246,0.3)); }
+      50% { transform:translateY(-12px); filter:drop-shadow(0 8px 30px rgba(139,92,246,0.5)); }
+    }
+    @keyframes petal-spin {
+      0%,100% { opacity:.5; transform:scale(.9) rotate(0deg); }
+      50% { opacity:1; transform:scale(1.15) rotate(180deg); }
+    }
+    @keyframes page-bg-drift {
+      0%,100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .sparkle-particle { position:fixed; pointer-events:none; z-index:1; animation:sparkle-twinkle var(--dur,2s) ease-in-out infinite; animation-delay:var(--del,0s); font-size:var(--sz,14px); }
+    .drifting-star { position:fixed; pointer-events:none; z-index:1; animation:star-drift var(--dur,10s) linear infinite; animation-delay:var(--del,0s); left:var(--x,50%); bottom:0; font-size:var(--sz,12px); opacity:0; }
+    .cursor-dot { position:fixed; pointer-events:none; border-radius:50%; z-index:9999; animation:cursor-fade .7s ease-out forwards; }
+    .shimmer-btn { background-size:250% auto; animation:shimmer-slide 2.5s linear infinite; }
+    .magic-glow-light { animation:magic-glow-light 2.5s ease-in-out infinite; }
+    .castle-float { animation:castle-float 4s ease-in-out infinite; }
+    .wand-shimmer { animation:wand-shimmer 2s ease-in-out infinite; }
+    .correct-answer { animation:correct-pop .4s ease-out; }
+    .wrong-answer { animation:shake .4s ease-out; }
+
+    /* Light storybook card */
+    .storybook-card {
+      background: rgba(255,255,255,0.92);
+      border: 1.5px solid rgba(217,119,6,0.45);
+      box-shadow:
+        0 2px 0 rgba(255,255,255,0.9) inset,
+        0 8px 40px rgba(139,92,246,0.12),
+        0 2px 12px rgba(217,119,6,0.15),
+        0 0 0 4px rgba(255,251,235,0.6);
+      position: relative;
+    }
+    .storybook-card::before {
+      content:'';
+      position:absolute; inset:-3px;
+      border:1px solid rgba(217,119,6,0.2);
+      border-radius:inherit;
+      pointer-events:none;
+    }
+    .storybook-card::after {
+      content:'';
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, transparent 40%);
+      border-radius:inherit;
+      pointer-events:none;
+    }
+
+    /* Choice button base */
+    .choice-btn {
+      background: rgba(250,247,255,0.85);
+      border: 1.5px solid rgba(196,155,80,0.25);
+      color: #1e1b4b;
+      transition: all 0.2s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: rgba(238,232,255,0.95);
+      border-color: rgba(139,92,246,0.5);
+      transform: translateX(4px) scale(1.01);
+      box-shadow: 0 4px 15px rgba(139,92,246,0.15);
+    }
+    .choice-correct {
+      background: rgba(220,252,231,0.95) !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+    }
+    .choice-wrong {
+      background: rgba(254,226,226,0.95) !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+    .choice-faded {
+      background: rgba(248,246,255,0.4) !important;
+      border-color: rgba(196,155,80,0.1) !important;
+      color: rgba(100,95,140,0.4) !important;
+    }
+
+    /* Decorative divider */
+    .ornament-divider {
+      display: flex; align-items: center; gap: 12px; color: rgba(217,119,6,0.5);
+      font-size: 12px; letter-spacing: 4px;
+    }
+    .ornament-divider::before, .ornament-divider::after {
+      content:''; flex:1; height:1px;
+      background: linear-gradient(90deg, transparent, rgba(217,119,6,0.4), transparent);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/framer-motion@6.5.1/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useCallback, useMemo } = React;
+    const { motion, AnimatePresence } = Motion;
+
+    /* =========================================================
+       QUESTION DATA
+    ========================================================= */
+    const SNOW_WHITE = {
+      id: 'snowWhite', name: 'Snow White', subtitle: 'The Fairest of Them All',
+      emoji: '🍎',
+      bgGradient: 'linear-gradient(160deg, #f0fdf4 0%, #d1fae5 25%, #fefce8 60%, #f0fdf4 100%)',
+      accentColor: '#166534', accentLight: '#86efac', cardText: '#14532d',
+      stages: [
+        {
+          id:'enchanted-forest', name:'The Enchanted Forest Challenge',
+          description:"Deep within the mystical forest, ancient trees whisper secrets and woodland creatures guide your path. Prove your knowledge of Snow White's fateful escape!",
+          icon:'🌲', stageBg:'from-emerald-50 via-green-50 to-teal-50',
+          questions:[
+            { id:1, question:"Why did Snow White flee into the Enchanted Forest?",
+              choices:["She wanted to explore the magical woods","The Evil Queen ordered her huntsman to kill Snow White","She was chasing a beautiful butterfly","She heard the seven dwarfs singing"],
+              correct:1, explanation:"The Evil Queen, consumed by jealousy, commanded her huntsman to take Snow White into the forest and kill her." },
+            { id:2, question:"What did the Evil Queen demand the huntsman bring back as proof of Snow White's death?",
+              choices:["A lock of Snow White's raven hair","Snow White's golden crown","Snow White's heart in a jeweled box","A piece of Snow White's yellow dress"],
+              correct:2, explanation:"The Evil Queen demanded Snow White's heart be brought to her sealed in a beautiful jeweled box." },
+            { id:3, question:"Which woodland creatures guided and befriended Snow White in the forest?",
+              choices:["Wolves and foxes","Birds, deer, and small woodland animals","Dragons and unicorns","Owls and bears"],
+              correct:1, explanation:"Sweet forest birds and animals befriended Snow White, chirping her a cheerful song and guiding her to safety." },
+            { id:4, question:"What did Snow White discover deep in the forest that became her refuge?",
+              choices:["A golden palace hidden by vines","A magical waterfall cave","A tiny cozy cottage belonging to the seven dwarfs","An enchanted flower garden"],
+              correct:2, explanation:"Snow White discovered the charming little cottage of the seven dwarfs, perfectly tidy and small, tucked in the woods." }
+          ]
+        },
+        {
+          id:'seven-dwarfs', name:'The Seven Dwarfs Challenge',
+          description:"Ho-ho! The cheerful miners are back from their diamond mine! Test your knowledge of Snow White's beloved little friends.",
+          icon:'⛏️', stageBg:'from-amber-50 via-yellow-50 to-orange-50',
+          questions:[
+            { id:5, question:"Which of these is NOT one of Snow White's seven dwarfs?",
+              choices:["Grumpy","Bashful","Lucky","Sneezy"],
+              correct:2, explanation:"Lucky is not a dwarf! The seven are: Doc, Grumpy, Happy, Sleepy, Bashful, Sneezy, and Dopey." },
+            { id:6, question:"What do the seven dwarfs do for a living?",
+              choices:["They farm enchanted crops in magic soil","They mine for diamonds and precious gems","They make shoes for the enchanted forest","They bake magical bread for the kingdom"],
+              correct:1, explanation:"Every day the dwarfs march off to their mine in the mountains, digging for diamonds and glittering gems." },
+            { id:7, question:"Which dwarf is famously the most cantankerous and disagreeable?",
+              choices:["Sneezy","Bashful","Grumpy","Dopey"],
+              correct:2, explanation:"Grumpy! Though he has the biggest heart of all, he's famously the grouchiest and most stubborn of the seven." },
+            { id:8, question:"What important warning did the dwarfs give Snow White before leaving for the mine?",
+              choices:["Never open the windows at night","Never let anyone in and beware the Evil Queen's tricks","Never eat the berries from the forest","Never sing too loudly in the cottage"],
+              correct:1, explanation:"The dwarfs warned Snow White to open the door to no one — especially suspicious strangers who might be the Evil Queen in disguise." }
+          ]
+        },
+        {
+          id:'magic-mirror', name:'The Magic Mirror Challenge',
+          description:"The Magic Mirror never lies! Gaze into its mystical depths and answer truthfully — for only honest knowledge will pass this challenge!",
+          icon:'🪞', stageBg:'from-purple-50 via-violet-50 to-indigo-50',
+          questions:[
+            { id:9, question:"What was the Evil Queen's famous question to her Magic Mirror?",
+              choices:['"Who possesses the most powerful magic?"','"Magic Mirror on the wall, who is the fairest of them all?"','"Show me my enemies across the land!"','"Mirror, Mirror, reveal my destiny!"'],
+              correct:1, explanation:"Each day the vain Evil Queen would ask: 'Magic Mirror on the wall, who is the fairest of them all?' — and it always had to answer truthfully." },
+            { id:10, question:"In what clever disguise did the Evil Queen approach Snow White with the poisoned apple?",
+              choices:["A beautiful enchanted princess","A kindly old peddler woman with wares to sell","A mysterious forest fairy","A royal messenger from the kingdom"],
+              correct:1, explanation:"The Evil Queen used her dark magic to transform herself into a hunched, harmless-looking old peddler woman." },
+            { id:11, question:"What was unique about the colors of the poisoned apple?",
+              choices:["Pure golden with a silver shimmer","Dark purple and deep black","Red on one side, green on the other","Snow-white with a rosy blush"],
+              correct:2, explanation:"The treacherous apple was red on the poisoned side and green on the safe side — only the tempting red cheek was enchanted." },
+            { id:12, question:"What terrible enchantment fell upon Snow White when she bit the poisoned apple?",
+              choices:["She was transformed into a statue of ice","She fell into an everlasting sleeping death","She became invisible and lost","She was transported to another realm"],
+              correct:1, explanation:"Snow White fell into a sleeping death — not truly dead, but trapped in an eternal enchanted slumber, still as beautiful as ever." }
+          ]
+        },
+        {
+          id:'royal-castle', name:'The Royal Castle Challenge',
+          description:"The grandest challenge awaits within the magnificent royal castle! Only a true champion of Snow White's story shall claim the final victory!",
+          icon:'🏰', stageBg:'from-blue-50 via-indigo-50 to-slate-50',
+          questions:[
+            { id:13, question:"How did the Prince break the Evil Queen's sleeping death spell?",
+              choices:["With a magical antidote potion he brewed","With True Love's first Kiss","By removing the enchanted apple piece from her throat","With a blessing from the good fairies"],
+              correct:1, explanation:"True Love's Kiss — the most powerful magic of all — shattered the Evil Queen's curse and awakened Snow White from her eternal sleep." },
+            { id:14, question:"What became of the Evil Queen at the end of Snow White's story?",
+              choices:["She was locked away in the royal dungeon forever","She repented and became a kind ruler","She was struck by lightning and fell from a mountain cliff","She was turned into a raven and banished"],
+              correct:2, explanation:"While attempting to drop boulders on the dwarfs, lightning struck the cliff and the Evil Queen fell to her end." },
+            { id:15, question:"What is Snow White's most iconic, memorable appearance?",
+              choices:["Golden curls, rose-pink gown, and sparkling blue eyes","Raven black hair, lips red as blood, skin white as snow, yellow and blue dress","Chestnut waves, silver crown, and violet gown","Fiery red hair, emerald dress, and hazel eyes"],
+              correct:1, explanation:"Snow White has hair as black as ebony, lips as red as blood, skin as white as snow — and her beloved yellow-and-blue peasant dress." }
+          ]
+        }
+      ]
+    };
+
+    const CINDERELLA = {
+      id:'cinderella', name:'Cinderella', subtitle:'A Dream is a Wish Your Heart Makes',
+      emoji:'👠',
+      bgGradient:'linear-gradient(160deg, #eff6ff 0%, #dbeafe 25%, #ede9fe 60%, #eff6ff 100%)',
+      accentColor:'#1e40af', accentLight:'#93c5fd', cardText:'#1e3a8a',
+      stages:[
+        {
+          id:'fairy-godmother', name:'The Fairy Godmother Challenge',
+          description:"Bibbidi-Bobbidi-Boo! The magical Fairy Godmother arrives in a shower of sparkling light! Prove your enchanted knowledge to earn her blessings!",
+          icon:'✨', stageBg:'from-indigo-50 via-purple-50 to-violet-50',
+          questions:[
+            { id:1, question:"What famous magical incantation did the Fairy Godmother use to cast her spells?",
+              choices:['"Abracadabra, be transformed with light!"','"Bibbidi-Bobbidi-Boo!"','"Hocus Pocus, magic focus, transform!"','"Supercali — wish upon a star!"'],
+              correct:1, explanation:"The Fairy Godmother's enchanting spell was the magical chant 'Bibbidi-Bobbidi-Boo!' — filling the air with shimmering light." },
+            { id:2, question:"What humble object did the Fairy Godmother transform into Cinderella's magnificent carriage?",
+              choices:["A large golden chest from the garden","A plump round pumpkin from the vegetable patch","An old wooden cart from the barn","A bouquet of white flowers from the meadow"],
+              correct:1, explanation:"With a wave of her wand, the Fairy Godmother transformed a perfectly round pumpkin into a gleaming golden carriage." },
+            { id:3, question:"What small creatures became the white horses that pulled Cinderella's carriage?",
+              choices:["Six white geese from the pond","Three garden rabbits","Six little mice from Cinderella's house","White butterflies from the garden"],
+              correct:2, explanation:"The Fairy Godmother magically transformed the six little mice that Cinderella had befriended into magnificent white horses." },
+            { id:4, question:"What crucial warning did the Fairy Godmother give Cinderella before the ball?",
+              choices:["Never speak to the Prince before he speaks first","Never eat or drink anything at the royal table","All the magic would vanish at the stroke of midnight","Never remove the glass slippers while dancing"],
+              correct:2, explanation:"The Fairy Godmother warned urgently: every bit of magic would disappear at midnight — the carriage pumpkin again, the horses mice!" }
+          ]
+        },
+        {
+          id:'royal-ballroom', name:'The Royal Ballroom Challenge',
+          description:"The grand royal ballroom shimmers with a thousand candles and the sweetest music fills the air. Dance gracefully through this magical challenge!",
+          icon:'💃', stageBg:'from-blue-50 via-sky-50 to-cyan-50',
+          questions:[
+            { id:5, question:"Why did the King organize the magnificent Royal Ball?",
+              choices:["To celebrate a great victory in battle","To find a suitable bride for the Prince throughout the kingdom","To mark the hundredth anniversary of the kingdom","To welcome important visiting royalty from far lands"],
+              correct:1, explanation:"The King was determined to find his beloved son the Prince a bride, and so he invited every maiden in the land to the grand royal ball." },
+            { id:6, question:"Why was Cinderella initially unable to attend the ball?",
+              choices:["She had never received an invitation to the palace","Her wicked stepmother gave her endless chores and left her nothing to wear","She was ill with a terrible fever that evening","The royal palace was far too distant to reach in time"],
+              correct:1, explanation:"The cruel stepmother heaped impossible chores upon Cinderella, then still forbade her from going — for she had no suitable gown." },
+            { id:7, question:"What is the iconic color of Cinderella's legendary ball gown?",
+              choices:["Pale rose pink with sparkling silver trim","Ivory white with golden embroidery throughout","Shimmering magical light blue","Soft lavender with crystal and pearl details"],
+              correct:2, explanation:"Cinderella's iconic ball gown was a magical shimmering light blue — as beautiful and ethereal as moonlight on water." },
+            { id:8, question:"What did the Prince do the moment he first laid eyes on Cinderella at the ball?",
+              choices:["He sent his royal herald to formally invite her to dance","He walked all the way across the grand ballroom to ask her to dance personally","He had a servant deliver a bouquet of roses from across the floor","He asked the King who the mysterious beautiful stranger was"],
+              correct:1, explanation:"The moment the Prince saw Cinderella, he was enchanted — he walked through the entire crowded ballroom just to reach her side." }
+          ]
+        },
+        {
+          id:'glass-slipper', name:'The Glass Slipper Challenge',
+          description:"The tiny, perfect glass slipper holds the secret to true love! Only pure knowledge will make it fit just right for you!",
+          icon:'👠', stageBg:'from-sky-50 via-cyan-50 to-teal-50',
+          questions:[
+            { id:9, question:"What made the Fairy Godmother's glass slipper truly magical?",
+              choices:["It glowed with golden light in the darkness","It would only ever fit one person in the entire kingdom","It made the wearer float above the ground while dancing","It granted three wishes when tapped together three times"],
+              correct:1, explanation:"The glass slipper was perfectly crafted to fit only one person — Cinderella — and no other foot in all the kingdom could wear it." },
+            { id:10, question:"What hour marked the end of all the Fairy Godmother's magic?",
+              choices:["The clock striking ten o'clock","The clock striking eleven","The clock striking midnight — twelve","The first light of morning dawn"],
+              correct:2, explanation:"At the very last stroke of midnight, all of the Fairy Godmother's wonderful magic would dissolve — carriage, gown, horses, and all." },
+            { id:11, question:"What did Cinderella leave behind on the palace steps in her midnight rush to flee?",
+              choices:["Her golden hair ribbon tied with a bow","One delicate glass slipper","Her magical bouquet of silver roses","Her crystal bracelet given by the Fairy Godmother"],
+              correct:1, explanation:"Racing away before midnight struck, Cinderella lost one of her enchanted glass slippers on the palace steps — the clue that would change everything." },
+            { id:12, question:"How did the Prince search all the kingdom to find his mysterious dancing partner?",
+              choices:["He had her portrait painted from memory and sent copies everywhere","He issued royal proclamations describing her beauty and grace","He personally traveled to every household to try the glass slipper on every maiden","He asked the Fairy Godmother to reveal Cinderella's true identity to him"],
+              correct:2, explanation:"The Prince decreed every maiden in the kingdom must try the slipper — and he personally journeyed to every home to find its owner." }
+          ]
+        },
+        {
+          id:'midnight', name:'The Midnight Challenge',
+          description:"The great clock tolls! Twelve strokes of midnight echo through the kingdom! Only the truest champion can survive this final enchanted challenge!",
+          icon:'🕛', stageBg:'from-indigo-50 via-violet-50 to-purple-50',
+          questions:[
+            { id:13, question:"What happened to Cinderella's magical ball gown when the clock struck midnight?",
+              choices:["It dissolved into golden dust and vanished entirely","It transformed back into her plain, worn servant's dress","It shrank smaller and smaller until it disappeared","It turned into autumn leaves falling all around her"],
+              correct:1, explanation:"When the last stroke of midnight rang, Cinderella's magnificent ball gown transformed back into her simple, threadbare servant's dress." },
+            { id:14, question:"What happened when the wicked stepsisters tried to put on the glass slipper?",
+              choices:["They wept gracefully and graciously admitted defeat","They desperately tried to force their feet in, but it simply would not fit","They both refused to try, out of sheer jealousy","They shattered the precious slipper out of spite and rage"],
+              correct:1, explanation:"The stepsisters pushed and squeezed with all their might, but no matter what they tried, the tiny perfect slipper refused to fit their feet." },
+            { id:15, question:"How did Cinderella's enchanted story ultimately end?",
+              choices:["She became a beloved royal advisor but chose not to marry","She and the Prince were wed in a grand ceremony and lived happily ever after","She forgave her family and returned home to the cottage","She became a Fairy Godmother herself to help others"],
+              correct:1, explanation:"Cinderella and her Prince were married in the most magnificent royal wedding the kingdom had ever seen — and they lived happily ever after." }
+          ]
+        }
+      ]
+    };
+
+    /* =========================================================
+       UTILITIES
+    ========================================================= */
+    const TITLES = [
+      { min:0, max:3, title:'Royal Apprentice', desc:'Your journey is just beginning, brave soul.' },
+      { min:4, max:7, title:'Castle Explorer', desc:'You know the halls of the enchanted kingdom!' },
+      { min:8, max:11, title:'Enchanted Hero', desc:'Magic flows strongly through your knowledge!' },
+      { min:12, max:15, title:'Legendary Princess Champion', desc:'You are the supreme champion of the royal realm!' }
+    ];
+    const getTitle = (score) => TITLES.find(t => score >= t.min && score <= t.max) || TITLES[0];
+
+    /* =========================================================
+       BACK BUTTON  (shared across all screens)
+    ========================================================= */
+    function BackButton({ onClick, label = 'Back' }) {
+      return (
+        <motion.button
+          onClick={onClick}
+          whileHover={{ scale: 1.06, x: -3 }}
+          whileTap={{ scale: 0.94 }}
+          className="fixed top-4 left-4 z-50 flex items-center gap-2 px-4 py-2.5
+            rounded-full font-tale text-sm cursor-pointer border-0 outline-none"
+          style={{
+            background: 'rgba(255,255,255,0.88)',
+            backdropFilter: 'blur(14px)',
+            border: '1.5px solid rgba(217,119,6,0.35)',
+            color: '#7c2d12',
+            boxShadow: '0 4px 16px rgba(139,92,246,0.12), 0 2px 6px rgba(217,119,6,0.1)',
+          }}
+        >
+          <span style={{ fontSize: '16px', lineHeight: 1 }}>←</span>
+          <span className="font-semibold">{label}</span>
+        </motion.button>
+      );
+    }
+
+    /* =========================================================
+       SPARKLE BACKGROUND  (bright colors for light theme)
+    ========================================================= */
+    const SPARKLE_DATA = [
+      {icon:'✦',color:'#f59e0b'},{icon:'✧',color:'#ec4899'},{icon:'⋆',color:'#8b5cf6'},
+      {icon:'✵',color:'#06b6d4'},{icon:'✴',color:'#10b981'},{icon:'★',color:'#f97316'},
+      {icon:'💫',color:'#a855f7'},{icon:'✨',color:'#fbbf24'},{icon:'⭐',color:'#ec4899'},
+    ];
+
+    function SparkleBackground({ theme }) {
+      const sparkles = useMemo(() => Array.from({length:30},(_, i) => ({
+        id:i, x:Math.round(Math.random()*100), y:Math.round(Math.random()*100),
+        size:10+Math.round(Math.random()*14),
+        dur:(1.5+Math.random()*2.5).toFixed(1), del:(Math.random()*3).toFixed(1),
+        ...SPARKLE_DATA[i % SPARKLE_DATA.length],
+      })), []);
+
+      const drifters = useMemo(() => Array.from({length:14},(_, i) => ({
+        id:i, x:Math.round(Math.random()*100),
+        dur:(7+Math.random()*8).toFixed(1), del:(Math.random()*10).toFixed(1),
+        size:8+Math.round(Math.random()*10),
+        ...SPARKLE_DATA[(i+3) % SPARKLE_DATA.length],
+      })), []);
+
+      return (
+        <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+          {sparkles.map(s => (
+            <span key={s.id} className="sparkle-particle"
+              style={{ left:`${s.x}%`, top:`${s.y}%`, '--dur':`${s.dur}s`, '--del':`${s.del}s`,
+                '--sz':`${s.size}px`, color:s.color, opacity:.7 }}>
+              {s.icon}
+            </span>
+          ))}
+          {drifters.map(d => (
+            <span key={d.id} className="drifting-star"
+              style={{ '--dur':`${d.dur}s`, '--del':`${d.del}s`, '--sz':`${d.size}px`,
+                '--x':`${d.x}%`, color:d.color, opacity:.8 }}>
+              {d.icon}
+            </span>
+          ))}
+        </div>
+      );
+    }
+
+    /* =========================================================
+       CURSOR TRAIL  (warm colorful on light bg)
+    ========================================================= */
+    function CursorTrail({ theme }) {
+      const containerRef = useRef(null);
+      const COLORS = theme === 'cinderella'
+        ? ['#a78bfa','#60a5fa','#ec4899','#fbbf24','#34d399']
+        : ['#f97316','#ec4899','#fbbf24','#a3e635','#a78bfa'];
+
+      useEffect(() => {
+        const el = containerRef.current; if (!el) return;
+        const onMove = (e) => {
+          const dot = document.createElement('div');
+          dot.className = 'cursor-dot';
+          const size = 5 + Math.random() * 8;
+          const color = COLORS[Math.floor(Math.random()*COLORS.length)];
+          dot.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;width:${size}px;height:${size}px;background:${color};box-shadow:0 0 ${size*1.5}px ${color};`;
+          el.appendChild(dot);
+          setTimeout(() => { if(el.contains(dot)) el.removeChild(dot); }, 750);
+        };
+        window.addEventListener('mousemove', onMove, {passive:true});
+        return () => window.removeEventListener('mousemove', onMove);
+      }, [theme]);
+
+      return <div ref={containerRef} className="fixed inset-0 pointer-events-none z-50" />;
+    }
+
+    /* =========================================================
+       PROGRESS WAND
+    ========================================================= */
+    function ProgressWand({ answered, total, theme }) {
+      const pct = total > 0 ? (answered/total)*100 : 0;
+      const isCind = theme === 'cinderella';
+
+      return (
+        <div className="flex items-center gap-3 px-5 py-2.5 rounded-full"
+          style={{ background:'rgba(255,255,255,0.88)', backdropFilter:'blur(16px)',
+            border:'1.5px solid rgba(217,119,6,0.4)',
+            boxShadow:'0 4px 20px rgba(139,92,246,0.15), 0 2px 8px rgba(217,119,6,0.1)' }}>
+          <svg width="128" height="22" viewBox="0 0 128 22" className="wand-shimmer">
+            <defs>
+              <linearGradient id="wFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                {isCind
+                  ? <><stop offset="0%" stopColor="#818cf8"/><stop offset="50%" stopColor="#a78bfa"/><stop offset="100%" stopColor="#fbbf24"/></>
+                  : <><stop offset="0%" stopColor="#4ade80"/><stop offset="50%" stopColor="#fbbf24"/><stop offset="100%" stopColor="#f97316"/></>
+                }
+              </linearGradient>
+            </defs>
+            {/* Handle */}
+            <rect x="0" y="9" width="14" height="4" rx="2" fill="#92400e"/>
+            {/* Track */}
+            <rect x="8" y="7" width="105" height="8" rx="4" fill="rgba(196,155,80,0.15)"
+              stroke="rgba(217,119,6,0.35)" strokeWidth="1"/>
+            {/* Fill */}
+            {pct > 0 && <rect x="8" y="7" width={pct*1.05} height="8" rx="4" fill="url(#wFill)"
+              style={{filter:'drop-shadow(0 0 4px rgba(217,119,6,.6))'}}/>}
+            {/* Tip star */}
+            <text x="118" y="16" fontSize="14" textAnchor="middle"
+              style={{filter: pct>80 ? 'drop-shadow(0 0 6px #fbbf24)' : 'none'}}>
+              {pct>=100 ? '🌟' : '⭐'}
+            </text>
+          </svg>
+          <span className="text-xs font-fairy font-bold whitespace-nowrap"
+            style={{ color: isCind ? '#1e40af' : '#166534' }}>
+            {answered}/{total}
+          </span>
+        </div>
+      );
+    }
+
+    /* =========================================================
+       FIREWORKS
+    ========================================================= */
+    function FireworksEffect() {
+      const particles = useMemo(() => Array.from({length:65},(_, i) => {
+        const angle = (i/65)*Math.PI*2;
+        const r = 60 + Math.random()*110;
+        return { id:i, fx:Math.round(Math.cos(angle)*r), fy:Math.round(Math.sin(angle)*r),
+          x:15+Math.round(Math.random()*70), y:10+Math.round(Math.random()*50),
+          color:['#fbbf24','#ec4899','#60a5fa','#4ade80','#a78bfa','#f97316','#fff'][i%7],
+          size:5+Math.round(Math.random()*9),
+          dur:(.8+Math.random()*1.2).toFixed(2), del:(Math.random()*2).toFixed(2) };
+      }), []);
+      return (
+        <div className="fixed inset-0 pointer-events-none z-10">
+          {particles.map(p => (
+            <div key={p.id} style={{ position:'absolute', left:`${p.x}%`, top:`${p.y}%`,
+              width:p.size, height:p.size, borderRadius:'50%', background:p.color,
+              boxShadow:`0 0 ${p.size}px ${p.color}`,
+              '--fx':`${p.fx}px`, '--fy':`${p.fy}px`,
+              animation:`firework ${p.dur}s ease-out ${p.del}s infinite` }} />
+          ))}
+        </div>
+      );
+    }
+
+    /* =========================================================
+       MAGIC CASTLE SVG  (colorful fairy tale watercolor style)
+    ========================================================= */
+    function MagicCastle({ theme }) {
+      const isCind = theme === 'cinderella';
+      const towerFill  = isCind ? '#ddd6fe' : '#bbf7d0';
+      const towerStroke= isCind ? '#7c3aed' : '#15803d';
+      const roofFill   = isCind ? '#7c3aed' : '#166534';
+      const roofDark   = isCind ? '#4c1d95' : '#14532d';
+      const winColor   = '#fbbf24';
+      const accColor   = isCind ? '#818cf8' : '#4ade80';
+      const moonColor  = isCind ? '#e0e7ff' : '#fef9c3';
+      const moonGlow   = isCind ? 'rgba(129,140,248,0.4)' : 'rgba(250,204,21,0.35)';
+
+      return (
+        <svg viewBox="0 0 500 390" xmlns="http://www.w3.org/2000/svg"
+          className="castle-float w-full max-w-sm mx-auto">
+          <defs>
+            <radialGradient id="moonGrd" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor={moonColor}/>
+              <stop offset="100%" stopColor={isCind ? '#c7d2fe' : '#fef08a'}/>
+            </radialGradient>
+            <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor={moonGlow}/>
+              <stop offset="100%" stopColor="transparent"/>
+            </radialGradient>
+            <filter id="softGlow">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="winGlow">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          {/* Sky stars */}
+          {[[40,25,'#fbbf24'],[95,15,'#ec4899'],[160,30,'#818cf8'],[230,12,'#4ade80'],
+            [300,22,'#fbbf24'],[370,14,'#f97316'],[440,30,'#a78bfa'],[480,18,'#60a5fa'],
+            [65,65,'#fbbf24'],[185,55,'#ec4899'],[320,48,'#818cf8'],[460,62,'#4ade80']
+          ].map(([x,y,c],i)=>(
+            <circle key={i} cx={x} cy={y} r={i%3===0?2.5:1.8} fill={c} opacity={.85}
+              style={{animation:`petal-spin ${1.5+i*.3}s ease-in-out ${i*.2}s infinite`}}/>
+          ))}
+
+          {/* Moon */}
+          <circle cx="432" cy="62" r="62" fill="url(#moonHalo)" opacity=".7"/>
+          <circle cx="432" cy="62" r="42" fill="url(#moonGrd)" opacity=".95"/>
+          {/* Crescent mask */}
+          <circle cx="450" cy="50" r="37" fill="white" opacity=".88"/>
+
+          {/* Left tower */}
+          <rect x="30" y="155" width="96" height="232" rx="6" fill={towerFill} stroke={towerStroke} strokeWidth="1.5"/>
+          {[18,46,74,102].map(x=><rect key={x} x={x} y="134" width="21" height="29" rx="3" fill={towerFill} stroke={towerStroke} strokeWidth="1.5"/>)}
+          <polygon points="78,88 15,138 141,138" fill={roofFill}/>
+          <polygon points="78,88 15,138 141,138" fill="none" stroke={roofDark} strokeWidth="1.5"/>
+          <line x1="78" y1="88" x2="78" y2="62" stroke={winColor} strokeWidth="2"/>
+          <polygon points="78,62 103,73 78,84" fill={winColor}/>
+          <ellipse cx="78" cy="208" rx="18" ry="26" fill={winColor} opacity=".9" filter="url(#winGlow)"/>
+          <ellipse cx="78" cy="275" rx="13" ry="18" fill="#fb923c" opacity=".75" filter="url(#winGlow)"/>
+
+          {/* Right tower */}
+          <rect x="374" y="155" width="96" height="232" rx="6" fill={towerFill} stroke={towerStroke} strokeWidth="1.5"/>
+          {[362,390,418,446].map(x=><rect key={x} x={x} y="134" width="21" height="29" rx="3" fill={towerFill} stroke={towerStroke} strokeWidth="1.5"/>)}
+          <polygon points="422,88 359,138 485,138" fill={roofFill}/>
+          <polygon points="422,88 359,138 485,138" fill="none" stroke={roofDark} strokeWidth="1.5"/>
+          <line x1="422" y1="88" x2="422" y2="62" stroke={winColor} strokeWidth="2"/>
+          <polygon points="422,62 397,73 422,84" fill={winColor}/>
+          <ellipse cx="422" cy="208" rx="18" ry="26" fill={winColor} opacity=".9" filter="url(#winGlow)"/>
+          <ellipse cx="422" cy="275" rx="13" ry="18" fill="#fb923c" opacity=".75" filter="url(#winGlow)"/>
+
+          {/* Main wall */}
+          <rect x="104" y="248" width="292" height="140" rx="4" fill={towerFill} stroke={towerStroke} strokeWidth="1.5"/>
+          {[92,120,148,176,204,232,260,288,316,344,372].map(x=>
+            <rect key={x} x={x} y="228" width="21" height="28" rx="3" fill={towerFill} stroke={towerStroke} strokeWidth="1.5"/>)}
+
+          {/* Central tower */}
+          <rect x="192" y="92" width="116" height="198" rx="6" fill={towerFill} stroke={towerStroke} strokeWidth="1.5"/>
+          {[178,205,232,259,286].map(x=><rect key={x} x={x} y="68" width="22" height="32" rx="3" fill={towerFill} stroke={towerStroke} strokeWidth="1.5"/>)}
+          <polygon points="250,22 174,72 326,72" fill={roofFill}/>
+          <polygon points="250,22 174,72 326,72" fill="none" stroke={roofDark} strokeWidth="1.5"/>
+          <line x1="250" y1="22" x2="250" y2="-4" stroke={winColor} strokeWidth="2"/>
+          <polygon points="250,-4 280,9 250,22" fill={winColor}/>
+          <ellipse cx="250" cy="135" rx="24" ry="33" fill={winColor} opacity=".92" filter="url(#winGlow)"/>
+          <ellipse cx="250" cy="202" rx="17" ry="22" fill="#fb923c" opacity=".78" filter="url(#winGlow)"/>
+
+          {/* Wall windows */}
+          <ellipse cx="152" cy="290" rx="16" ry="21" fill={winColor} opacity=".65" filter="url(#winGlow)"/>
+          <ellipse cx="348" cy="290" rx="16" ry="21" fill={winColor} opacity=".65" filter="url(#winGlow)"/>
+
+          {/* Gate */}
+          <path d="M 219 390 L 219 318 Q 250 278 281 318 L 281 390 Z" fill={roofDark} opacity=".7"/>
+          <line x1="219" y1="345" x2="281" y2="345" stroke={winColor} strokeWidth="1.5" opacity=".5"/>
+          <line x1="219" y1="365" x2="281" y2="365" stroke={winColor} strokeWidth="1.5" opacity=".5"/>
+          <circle cx="250" cy="316" r="4" fill={winColor} opacity=".9" filter="url(#softGlow)"/>
+
+          {/* Magic accent dots */}
+          {[[55,132],[452,126],[250,48],[140,202],[360,200]].map(([x,y],i)=>(
+            <circle key={i} cx={x} cy={y} r="3.5" fill={accColor} opacity=".9"
+              style={{animation:`petal-spin ${1.8+i*.4}s ease-in-out ${i*.3}s infinite`,
+                filter:`drop-shadow(0 0 5px ${accColor})`}}/>
+          ))}
+        </svg>
+      );
+    }
+
+    /* =========================================================
+       WELCOME SCREEN
+    ========================================================= */
+    function WelcomeScreen({ onStart }) {
+      return (
+        <motion.div key="welcome"
+          initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0, scale:.95}}
+          transition={{duration:.6}}
+          className="min-h-screen flex flex-col items-center justify-center px-4 py-10 relative z-10">
+
+          <div className="text-center mb-4">
+            <div className="ornament-divider mb-4 max-w-xs mx-auto">
+              <span>✦ Once Upon a Time ✦</span>
+            </div>
+            <h1 className="font-fairy font-bold leading-tight text-3xl sm:text-4xl md:text-5xl mb-1"
+              style={{ color:'#6b21a8',
+                textShadow:'0 2px 20px rgba(139,92,246,0.3), 0 0 40px rgba(139,92,246,0.15)',
+                animation:'title-reveal 1.1s ease-out .3s both' }}>
+              The Royal
+            </h1>
+            <h1 className="font-fairy font-black leading-tight text-3xl sm:text-5xl md:text-6xl"
+              style={{ color:'#7c2d12',
+                textShadow:'0 2px 20px rgba(194,65,12,0.25), 0 0 50px rgba(251,191,36,0.3)',
+                animation:'title-reveal 1.1s ease-out .55s both', opacity:0 }}>
+              Princess Challenge
+            </h1>
+          </div>
+
+          <div className="w-full max-w-xs sm:max-w-sm my-2">
+            <MagicCastle theme="welcome" />
+          </div>
+
+          <p className="font-tale italic text-center text-base sm:text-lg mb-8 max-w-xs"
+            style={{ color:'#6b21a8', opacity:.8,
+              animation:'title-reveal 1s ease-out 1s both',
+              textShadow:'0 1px 8px rgba(139,92,246,0.2)' }}>
+            Embark on a magical trivia adventure through enchanted kingdoms…
+          </p>
+
+          <motion.button onClick={onStart}
+            whileHover={{scale:1.06, y:-3}} whileTap={{scale:.97}}
+            className="shimmer-btn px-10 py-4 rounded-full font-fairy font-bold text-white text-lg
+              border-0 outline-none cursor-pointer magic-glow-light"
+            style={{
+              background:'linear-gradient(90deg,#9333ea,#ec4899,#fbbf24,#ec4899,#9333ea)',
+              backgroundSize:'250% auto', letterSpacing:'.05em',
+              boxShadow:'0 6px 30px rgba(147,51,234,0.4), 0 2px 8px rgba(0,0,0,0.1)'
+            }}>
+            ✨ Begin Your Journey ✨
+          </motion.button>
+
+          <div className="mt-8 ornament-divider max-w-sm mx-auto"
+            style={{color:'rgba(107,33,168,0.4)'}}>
+            <span style={{fontSize:'11px',letterSpacing:'3px'}}>A MAGICAL FAIRY TALE ADVENTURE</span>
+          </div>
+        </motion.div>
+      );
+    }
+
+    /* =========================================================
+       NAME ENTRY
+    ========================================================= */
+    function NameEntry({ onSubmit, onBack }) {
+      const [name, setName] = useState('');
+      const [focused, setFocused] = useState(false);
+      const handleSubmit = (e) => { e.preventDefault(); if(name.trim()) onSubmit(name.trim()); };
+
+      return (
+        <motion.div key="name"
+          initial={{opacity:0, y:30}} animate={{opacity:1, y:0}} exit={{opacity:0, y:-30}}
+          transition={{duration:.5}}
+          className="min-h-screen flex flex-col items-center justify-center px-4 py-10 z-10 relative">
+          <BackButton onClick={onBack} label="Back" />
+          <div className="w-full max-w-md">
+            <div className="storybook-card rounded-3xl p-8 sm:p-10 text-center relative">
+              <div className="absolute -top-5 left-1/2 -translate-x-1/2 text-4xl"
+                style={{filter:'drop-shadow(0 4px 8px rgba(217,119,6,0.4))'}}>👑</div>
+
+              <h2 className="font-fairy font-bold text-2xl sm:text-3xl mt-4 mb-2"
+                style={{color:'#7c2d12', textShadow:'0 1px 8px rgba(194,65,12,0.15)'}}>
+                Royal Registry
+              </h2>
+              <div className="ornament-divider mb-5 px-4" />
+              <p className="font-tale italic text-sm sm:text-base mb-7" style={{color:'#6b21a8', opacity:.8}}>
+                What name shall be inscribed in the royal book of champions?
+              </p>
+
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="relative">
+                  <input type="text" value={name}
+                    onChange={e=>setName(e.target.value)}
+                    onFocus={()=>setFocused(true)} onBlur={()=>setFocused(false)}
+                    placeholder="Enter your royal name…" maxLength={30} autoFocus
+                    className="w-full text-center font-tale text-lg sm:text-xl py-4 px-6
+                      rounded-2xl outline-none transition-all duration-300 placeholder-purple-300/60"
+                    style={{
+                      background: focused ? 'rgba(245,243,255,1)' : 'rgba(252,251,255,0.9)',
+                      border:`2px solid ${focused ? '#9333ea' : 'rgba(217,119,6,0.35)'}`,
+                      boxShadow: focused ? '0 0 0 4px rgba(147,51,234,0.1), 0 4px 15px rgba(147,51,234,0.1)' : 'none',
+                      color:'#3b0764'
+                    }}/>
+                  {name && <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xl"
+                    style={{color:'#d97706'}}>✦</span>}
+                </div>
+
+                <motion.button type="submit" disabled={!name.trim()}
+                  whileHover={name.trim()?{scale:1.04,y:-2}:{}}
+                  whileTap={name.trim()?{scale:.97}:{}}
+                  className="w-full py-4 rounded-2xl font-fairy font-bold text-sm sm:text-base
+                    transition-all duration-300 border-0 outline-none"
+                  style={{
+                    background: name.trim()
+                      ? 'linear-gradient(90deg,#9333ea,#ec4899,#fbbf24,#ec4899,#9333ea)'
+                      : 'rgba(196,155,80,0.12)',
+                    backgroundSize:'250% auto',
+                    animation: name.trim() ? 'shimmer-slide 2.5s linear infinite' : 'none',
+                    color: name.trim() ? 'white' : 'rgba(107,33,168,0.3)',
+                    cursor: name.trim() ? 'pointer' : 'default',
+                    boxShadow: name.trim() ? '0 6px 25px rgba(147,51,234,0.35)' : 'none',
+                    letterSpacing:'.05em'
+                  }}>
+                  Enter the Kingdom ✨
+                </motion.button>
+              </form>
+            </div>
+          </div>
+        </motion.div>
+      );
+    }
+
+    /* =========================================================
+       PRINCESS SELECTION
+    ========================================================= */
+    function PrincessCard({ data, onSelect }) {
+      const [hovered, setHovered] = useState(false);
+      const isSW = data.id === 'snowWhite';
+      const hoverBg = isSW ? 'rgba(240,253,244,0.97)' : 'rgba(239,246,255,0.97)';
+      const borderHover = isSW ? '#16a34a' : '#2563eb';
+      const btnBg = isSW
+        ? 'linear-gradient(90deg,#14532d,#16a34a,#4ade80,#16a34a,#14532d)'
+        : 'linear-gradient(90deg,#1e3a8a,#2563eb,#60a5fa,#2563eb,#1e3a8a)';
+      const titleColor = isSW ? '#14532d' : '#1e3a8a';
+      const subtitleColor = isSW ? '#166534' : '#1e40af';
+
+      return (
+        <motion.div whileHover={{scale:1.03, y:-8}} whileTap={{scale:.97}}
+          onHoverStart={()=>setHovered(true)} onHoverEnd={()=>setHovered(false)}
+          onClick={()=>onSelect(data.id)}
+          className="cursor-pointer rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden transition-all duration-300"
+          style={{
+            background: hovered ? hoverBg : 'rgba(255,255,255,0.92)',
+            border:`1.5px solid ${hovered ? borderHover : 'rgba(217,119,6,0.4)'}`,
+            boxShadow: hovered
+              ? `0 12px 45px rgba(${isSW?'22,163,74':'37,99,235'},.2), 0 4px 15px rgba(217,119,6,0.15)`
+              : '0 6px 25px rgba(139,92,246,.08), 0 2px 8px rgba(217,119,6,0.1)',
+          }}>
+          {/* Background tint on hover */}
+          <div className="absolute inset-0 rounded-3xl pointer-events-none transition-opacity duration-300"
+            style={{
+              opacity: hovered ? .07 : 0,
+              background: isSW
+                ? 'radial-gradient(ellipse,rgba(74,222,128,0.9) 0%,transparent 70%)'
+                : 'radial-gradient(ellipse,rgba(96,165,250,0.9) 0%,transparent 70%)',
+            }}/>
+
+          {/* Emoji */}
+          <div className="text-7xl sm:text-8xl mb-4 relative z-10"
+            style={{ display:'block',
+              filter: hovered
+                ? `drop-shadow(0 4px 15px ${isSW?'#4ade80':'#60a5fa'}) drop-shadow(0 0 25px ${isSW?'#16a34a':'#2563eb'})`
+                : 'drop-shadow(0 4px 10px rgba(217,119,6,0.3))',
+              animation:'fairy-float 3s ease-in-out infinite' }}>
+            {isSW ? '🍎' : '👠'}
+          </div>
+
+          <h3 className="font-fairy font-bold text-xl sm:text-2xl mb-1 relative z-10"
+            style={{ color:titleColor }}>
+            {data.name}
+          </h3>
+          <p className="font-tale italic text-sm mb-4 relative z-10" style={{color:subtitleColor, opacity:.8}}>
+            {data.subtitle}
+          </p>
+
+          <div className="space-y-1.5 mb-5 relative z-10">
+            {data.stages.map(s=>(
+              <div key={s.id} className="text-xs font-tale flex items-center justify-center gap-2"
+                style={{color: isSW ? 'rgba(22,101,52,.8)' : 'rgba(30,64,175,.8)'}}>
+                <span>{s.icon}</span><span>{s.name}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="relative z-10 shimmer-btn py-2.5 px-6 rounded-full text-sm font-fairy
+            font-bold inline-block text-white"
+            style={{
+              background:btnBg, backgroundSize:'250% auto',
+              boxShadow:`0 4px 15px rgba(${isSW?'22,163,74':'37,99,235'},.35)`
+            }}>
+            Choose {data.name} ✨
+          </div>
+        </motion.div>
+      );
+    }
+
+    function PrincessSelection({ userName, onSelect, onBack }) {
+      return (
+        <motion.div key="princess"
+          initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} exit={{opacity:0, y:-20}}
+          transition={{duration:.5}}
+          className="min-h-screen flex flex-col items-center justify-center px-4 py-10 z-10 relative">
+          <BackButton onClick={onBack} label="Back" />
+          <div className="text-center mb-8">
+            <div className="ornament-divider mb-3 max-w-xs mx-auto"
+              style={{color:'rgba(217,119,6,.6)', fontSize:'11px', letterSpacing:'3px'}}>
+              <span>✦ Welcome, {userName} ✦</span>
+            </div>
+            <h2 className="font-fairy font-bold text-2xl sm:text-4xl"
+              style={{color:'#7c2d12', textShadow:'0 2px 15px rgba(194,65,12,0.2)'}}>
+              Choose Your Princess
+            </h2>
+            <p className="font-tale italic mt-2 text-sm sm:text-base" style={{color:'#6b21a8', opacity:.7}}>
+              Each path holds 4 magical stages and 15 enchanted questions
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl">
+            <PrincessCard data={SNOW_WHITE} onSelect={onSelect} />
+            <PrincessCard data={CINDERELLA} onSelect={onSelect} />
+          </div>
+        </motion.div>
+      );
+    }
+
+    /* =========================================================
+       STAGE INTRO
+    ========================================================= */
+    function StageIntro({ stage, stageNumber, princess, onContinue, onBack }) {
+      const isSW = princess === 'snowWhite';
+      const accentColor = isSW ? '#166534' : '#1e40af';
+      const accentBg    = isSW ? 'rgba(220,252,231,.6)' : 'rgba(219,234,254,.6)';
+      const btnBg = isSW
+        ? 'linear-gradient(90deg,#14532d,#16a34a,#4ade80,#16a34a,#14532d)'
+        : 'linear-gradient(90deg,#1e3a8a,#2563eb,#60a5fa,#2563eb,#1e3a8a)';
+
+      return (
+        <motion.div key={`si-${stage.id}`}
+          initial={{opacity:0, scale:.9}} animate={{opacity:1, scale:1}} exit={{opacity:0, scale:1.05}}
+          transition={{duration:.55}}
+          className="min-h-screen flex flex-col items-center justify-center px-4 py-10 z-10 relative">
+          <BackButton onClick={onBack} label="Back" />
+          <div className="w-full max-w-lg">
+            <div className="storybook-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+              {/* Stage ribbon */}
+              <div className="absolute top-0 right-0 w-20 h-20 overflow-hidden rounded-tr-3xl">
+                <div className="absolute top-3 right-[-18px] w-24 py-1.5 rotate-45 text-center text-xs font-fairy font-bold text-white"
+                  style={{background:'linear-gradient(90deg,#d97706,#fbbf24)',
+                    boxShadow:'0 2px 8px rgba(217,119,6,0.4)'}}>
+                  Stage {stageNumber}
+                </div>
+              </div>
+
+              <motion.div initial={{scale:0,rotate:-180}} animate={{scale:1,rotate:0}}
+                transition={{delay:.2, type:'spring', stiffness:200}}
+                className="text-7xl sm:text-8xl mb-5 block"
+                style={{filter:`drop-shadow(0 4px 15px ${accentColor}60)`}}>
+                {stage.icon}
+              </motion.div>
+
+              <motion.h2 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:.4}}
+                className="font-fairy font-bold text-xl sm:text-2xl mb-4"
+                style={{color:accentColor}}>
+                {stage.name}
+              </motion.h2>
+
+              <div className="ornament-divider mb-4 px-4" />
+
+              <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.6}}
+                className="font-tale italic text-sm sm:text-base mb-7 leading-relaxed"
+                style={{color:'#374151', opacity:.85}}>
+                {stage.description}
+              </motion.p>
+
+              <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.7}}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full mb-7 text-sm font-tale"
+                style={{background:accentBg, border:`1.5px solid ${accentColor}40`, color:accentColor}}>
+                <span>✦</span>
+                <span>{stage.questions.length} Enchanted Questions Await</span>
+                <span>✦</span>
+              </motion.div>
+
+              <motion.button initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{delay:.85}}
+                whileHover={{scale:1.05, y:-3}} whileTap={{scale:.97}}
+                onClick={onContinue}
+                className="w-full py-4 rounded-2xl font-fairy font-bold text-white text-base
+                  border-0 outline-none cursor-pointer shimmer-btn"
+                style={{background:btnBg, backgroundSize:'250% auto',
+                  boxShadow:`0 6px 25px rgba(${isSW?'22,163,74':'37,99,235'},.35)`,
+                  letterSpacing:'.05em'}}>
+                Begin the Challenge! ⚔️
+              </motion.button>
+            </div>
+          </div>
+        </motion.div>
+      );
+    }
+
+    /* =========================================================
+       QUESTION CARD
+    ========================================================= */
+    function QuestionCard({ question, questionNumber, totalQuestions, onAnswer, feedbackState, theme, stageName, onBack }) {
+      const isSW = theme === 'snowWhite';
+      const accentColor = isSW ? '#166534' : '#1e40af';
+      const stageTextColor = isSW ? 'rgba(22,101,52,.6)' : 'rgba(30,64,175,.6)';
+
+      const getChoiceClass = useCallback((i) => {
+        if (!feedbackState) return 'choice-btn';
+        if (i === question.correct) return 'choice-btn choice-correct';
+        if (i === feedbackState.selectedIndex) return 'choice-btn choice-wrong';
+        return 'choice-btn choice-faded';
+      }, [feedbackState, question.correct]);
+
+      const getChoiceAnim = useCallback((i) => {
+        if (!feedbackState) return '';
+        if (i === question.correct) return 'correct-answer';
+        if (i === feedbackState.selectedIndex) return 'wrong-answer';
+        return '';
+      }, [feedbackState, question.correct]);
+
+      return (
+        <motion.div key={`q-${questionNumber}`}
+          initial={{opacity:0, x:40}} animate={{opacity:1, x:0}} exit={{opacity:0, x:-40}}
+          transition={{duration:.38}}
+          className="min-h-screen flex flex-col items-center justify-center px-4 py-20 z-10 relative">
+          {!feedbackState && <BackButton onClick={onBack} label="Back" />}
+          <div className="w-full max-w-2xl">
+
+            {/* Stage label */}
+            <div className="text-center mb-3">
+              <span className="font-tale text-xs sm:text-sm tracking-widest uppercase"
+                style={{color:stageTextColor}}>{stageName}</span>
+            </div>
+
+            <div className="storybook-card rounded-3xl p-6 sm:p-9 relative">
+              {/* Q number + feedback indicator */}
+              <div className="flex justify-between items-center mb-5">
+                <div className="flex items-center gap-2">
+                  <span className="font-tale text-xs" style={{color:`${accentColor}70`}}>Question</span>
+                  <span className="font-fairy text-sm font-bold" style={{color:accentColor}}>
+                    {questionNumber}
+                  </span>
+                  <span className="font-tale text-xs" style={{color:`${accentColor}45`}}>/ {totalQuestions}</span>
+                </div>
+                <AnimatePresence>
+                  {feedbackState && (
+                    <motion.div initial={{scale:0,opacity:0}} animate={{scale:1,opacity:1}}
+                      className="text-2xl"
+                      style={{filter:'drop-shadow(0 0 8px rgba(251,191,36,0.8))'}}>
+                      {feedbackState.isCorrect ? '✨' : '💫'}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <div className="ornament-divider mb-5" />
+
+              {/* Question */}
+              <h3 className="font-tale font-semibold text-base sm:text-xl leading-relaxed mb-7"
+                style={{color:'#1a1a3e'}}>
+                {question.question}
+              </h3>
+
+              {/* Choices */}
+              <div className="space-y-3">
+                {question.choices.map((choice, i) => (
+                  <motion.button key={i}
+                    onClick={()=>!feedbackState && onAnswer(i)}
+                    disabled={!!feedbackState}
+                    className={`w-full text-left py-4 px-5 rounded-2xl font-tale text-sm sm:text-base
+                      transition-all duration-200 border flex items-start gap-3 outline-none
+                      ${getChoiceClass(i)} ${getChoiceAnim(i)}`}
+                    style={{cursor: feedbackState ? 'default' : 'pointer'}}>
+                    <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center
+                      text-xs font-fairy font-bold transition-all duration-200"
+                      style={{
+                        background: feedbackState && i===question.correct ? 'rgba(22,163,74,0.2)'
+                          : feedbackState && i===feedbackState.selectedIndex ? 'rgba(220,38,38,0.15)'
+                          : 'rgba(196,155,80,0.15)',
+                        color: feedbackState && i===question.correct ? '#14532d'
+                          : feedbackState && i===feedbackState.selectedIndex ? '#7f1d1d'
+                          : accentColor,
+                        border:`1px solid ${feedbackState && i===question.correct ? '#16a34a'
+                          : feedbackState && i===feedbackState.selectedIndex ? '#dc2626'
+                          : 'rgba(196,155,80,0.4)'}`
+                      }}>
+                      {['A','B','C','D'][i]}
+                    </span>
+                    <span className="leading-snug pt-0.5">{choice}</span>
+                    {feedbackState && i===question.correct && (
+                      <span className="ml-auto flex-shrink-0 text-lg">✅</span>
+                    )}
+                    {feedbackState && i===feedbackState.selectedIndex && i!==question.correct && (
+                      <span className="ml-auto flex-shrink-0 text-lg">❌</span>
+                    )}
+                  </motion.button>
+                ))}
+              </div>
+
+              {/* Feedback explanation */}
+              <AnimatePresence>
+                {feedbackState && (
+                  <motion.div initial={{opacity:0,height:0}} animate={{opacity:1,height:'auto'}}
+                    exit={{opacity:0,height:0}} className="mt-5 pt-4"
+                    style={{borderTop:'1px solid rgba(217,119,6,0.2)'}}>
+                    <div className="flex items-start gap-3 p-4 rounded-2xl"
+                      style={{background: feedbackState.isCorrect
+                        ? 'rgba(220,252,231,.7)' : 'rgba(254,226,226,.7)'}}>
+                      <span className="text-xl flex-shrink-0">
+                        {feedbackState.isCorrect ? '🌟' : '📖'}
+                      </span>
+                      <div>
+                        <p className="font-fairy text-sm font-bold mb-1"
+                          style={{color: feedbackState.isCorrect ? '#14532d' : '#991b1b'}}>
+                          {feedbackState.isCorrect ? 'Magical! Correct!' : 'Not quite right…'}
+                        </p>
+                        <p className="font-tale text-xs sm:text-sm leading-relaxed italic"
+                          style={{color: feedbackState.isCorrect ? '#166534' : '#b91c1c'}}>
+                          {question.explanation}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Fairy dust burst */}
+          <AnimatePresence>
+            {feedbackState?.isCorrect && (
+              <div className="fixed inset-0 pointer-events-none z-20 flex items-center justify-center">
+                {Array.from({length:28},(_, i)=>{
+                  const angle = (i/28)*Math.PI*2;
+                  const r = 80+Math.random()*130;
+                  const icons = ['✨','⭐','💫','✦','🌟','💛','💚','💜'];
+                  return (
+                    <motion.div key={i}
+                      initial={{opacity:1, x:0, y:0, scale:1}}
+                      animate={{opacity:0, x:Math.cos(angle)*r, y:Math.sin(angle)*r, scale:0}}
+                      transition={{duration:1, delay:i*.025, ease:'easeOut'}}
+                      className="absolute text-xl">
+                      {icons[i%icons.length]}
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      );
+    }
+
+    /* =========================================================
+       RESULTS PAGE
+    ========================================================= */
+    function ResultsPage({ userName, princess, score, total, onRestart, onReplay, onBack }) {
+      const isSW = princess === 'snowWhite';
+      const data = isSW ? SNOW_WHITE : CINDERELLA;
+      const titleInfo = getTitle(score);
+      const accentColor = isSW ? '#166534' : '#1e40af';
+      const accentBg    = isSW ? 'rgba(220,252,231,.7)' : 'rgba(219,234,254,.7)';
+      const btnBg = isSW
+        ? 'linear-gradient(90deg,#14532d,#16a34a,#4ade80,#16a34a,#14532d)'
+        : 'linear-gradient(90deg,#1e3a8a,#2563eb,#60a5fa,#2563eb,#1e3a8a)';
+      const [showFireworks, setShowFireworks] = useState(false);
+      useEffect(()=>{ const t=setTimeout(()=>setShowFireworks(true),500); return()=>clearTimeout(t); },[]);
+
+      return (
+        <motion.div key="results"
+          initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
+          transition={{duration:.6}}
+          className="min-h-screen flex flex-col items-center justify-center px-4 py-10 z-10 relative">
+          <BackButton onClick={onBack} label="Back" />
+          {showFireworks && <FireworksEffect />}
+
+          <div className="w-full max-w-lg relative z-20">
+            <div className="storybook-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+
+              <motion.div initial={{scale:0,rotate:-20}} animate={{scale:1,rotate:0}}
+                transition={{delay:.3, type:'spring', stiffness:200}}
+                className="text-6xl sm:text-7xl mb-4"
+                style={{filter:'drop-shadow(0 4px 15px rgba(217,119,6,0.5))'}}>
+                👑
+              </motion.div>
+
+              <motion.p initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{delay:.5}}
+                className="font-tale text-sm tracking-widest uppercase mb-1"
+                style={{color:'rgba(217,119,6,.7)'}}>
+                Congratulations,
+              </motion.p>
+              <motion.h2 initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{delay:.6}}
+                className="font-fairy font-bold text-2xl sm:text-3xl mb-1"
+                style={{color:'#7c2d12', textShadow:'0 2px 12px rgba(194,65,12,0.2)'}}>
+                {userName}!
+              </motion.h2>
+
+              <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.7}}
+                className="flex items-center justify-center gap-2 mb-4">
+                <span className="text-2xl">{data.emoji}</span>
+                <span className="font-tale italic text-sm" style={{color:accentColor, opacity:.85}}>
+                  {data.name}'s Champion
+                </span>
+                <span className="text-2xl">{data.emoji}</span>
+              </motion.div>
+
+              <div className="ornament-divider mb-5 px-6" />
+
+              {/* Score */}
+              <motion.div initial={{opacity:0, scale:.8}} animate={{opacity:1, scale:1}}
+                transition={{delay:.8, type:'spring'}} className="mb-5">
+                <div className="text-6xl sm:text-7xl font-fairy font-black"
+                  style={{color:accentColor, textShadow:`0 2px 20px ${accentColor}50`}}>
+                  {score}
+                </div>
+                <div className="font-tale mt-1 text-sm" style={{color:'#6b7280'}}>
+                  out of {total} questions
+                </div>
+              </motion.div>
+
+              {/* Stars */}
+              <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.9}}
+                className="flex justify-center flex-wrap gap-1 mb-6">
+                {Array.from({length:total},(_,i)=>(
+                  <motion.span key={i}
+                    initial={{scale:0}} animate={{scale:1}} transition={{delay:.9+i*.05}}
+                    className="text-xl"
+                    style={{filter: i<score ? 'drop-shadow(0 0 5px rgba(251,191,36,.8))' : 'grayscale(1) opacity(.3)'}}>
+                    {i<score ? '⭐' : '☆'}
+                  </motion.span>
+                ))}
+              </motion.div>
+
+              {/* Title */}
+              <motion.div initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:1.2}}
+                className="p-4 rounded-2xl mb-6"
+                style={{background:accentBg, border:`1.5px solid ${accentColor}30`}}>
+                <div className="font-tale text-xs uppercase tracking-widest mb-1"
+                  style={{color:`${accentColor}70`}}>Your Royal Title</div>
+                <div className="font-fairy font-bold text-lg sm:text-xl" style={{color:accentColor}}>
+                  {titleInfo.title}
+                </div>
+                <div className="font-tale italic text-sm mt-1" style={{color:'#374151', opacity:.8}}>
+                  {titleInfo.desc}
+                </div>
+              </motion.div>
+
+              {/* Buttons */}
+              <motion.div initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{delay:1.4}}
+                className="flex flex-col sm:flex-row gap-3">
+                <motion.button whileHover={{scale:1.04,y:-2}} whileTap={{scale:.97}} onClick={onReplay}
+                  className="flex-1 py-3.5 rounded-xl font-fairy font-bold text-sm text-white
+                    border-0 outline-none cursor-pointer shimmer-btn"
+                  style={{background:btnBg, backgroundSize:'200% auto',
+                    boxShadow:`0 6px 20px rgba(${isSW?'22,163,74':'37,99,235'},.35)`}}>
+                  ✨ Play Again
+                </motion.button>
+                <motion.button whileHover={{scale:1.04,y:-2}} whileTap={{scale:.97}} onClick={onRestart}
+                  className="flex-1 py-3.5 rounded-xl font-fairy font-bold text-sm
+                    cursor-pointer outline-none transition-all duration-200"
+                  style={{background:'rgba(252,251,255,0.9)', border:'1.5px solid rgba(217,119,6,0.35)',
+                    color:'#d97706', boxShadow:'0 4px 12px rgba(217,119,6,0.1)'}}>
+                  👑 New Journey
+                </motion.button>
+              </motion.div>
+            </div>
+          </div>
+        </motion.div>
+      );
+    }
+
+    /* =========================================================
+       APP
+    ========================================================= */
+    function App() {
+      const [screen, setScreen]             = useState('welcome');
+      const [userName, setUserName]         = useState('');
+      const [princess, setPrincess]         = useState(null);
+      const [currentStage, setCurrentStage] = useState(0);
+      const [currentQ, setCurrentQ]         = useState(0);
+      const [score, setScore]               = useState(0);
+      const [totalAnswered, setTotalAnswered] = useState(0);
+      const [feedbackState, setFeedbackState] = useState(null);
+
+      const TOTAL_QUESTIONS = 15;
+      const princessData = princess==='snowWhite' ? SNOW_WHITE : princess==='cinderella' ? CINDERELLA : null;
+      const stageData    = princessData?.stages[currentStage];
+      const theme        = princess==='cinderella' ? 'cinderella' : 'snowWhite';
+
+      /* Background: shifts with theme */
+      const welcomeBg  = 'linear-gradient(160deg, #fff7ed 0%, #fde8d8 25%, #f5e6ff 60%, #eff6ff 100%)';
+      const snowWhiteBg = 'linear-gradient(160deg, #f0fdf4 0%, #d1fae5 30%, #fefce8 65%, #f0fdf4 100%)';
+      const cinderBg   = 'linear-gradient(160deg, #eff6ff 0%, #dbeafe 30%, #ede9fe 65%, #eff6ff 100%)';
+
+      const bg = princess === 'cinderella' ? cinderBg
+               : princess === 'snowWhite'  ? snowWhiteBg
+               : welcomeBg;
+
+      useEffect(()=>{
+        if(princess){ try{ localStorage.setItem('royalPrincessChallenge',
+          JSON.stringify({princess,score,userName})); } catch(e){} }
+      },[princess,score,userName]);
+
+      const handlePrincessSelect = useCallback((p)=>{
+        setPrincess(p); setCurrentStage(0); setCurrentQ(0);
+        setScore(0); setTotalAnswered(0); setFeedbackState(null); setScreen('stageIntro');
+      },[]);
+
+      const handleAnswer = useCallback((idx)=>{
+        if (feedbackState) return;
+        const q = stageData.questions[currentQ];
+        const correct = idx === q.correct;
+        setFeedbackState({ isCorrect:correct, selectedIndex:idx });
+        if (correct) setScore(s=>s+1);
+        setTotalAnswered(t=>t+1);
+
+        setTimeout(()=>{
+          setFeedbackState(null);
+          if (currentQ < stageData.questions.length - 1) {
+            setCurrentQ(q=>q+1);
+          } else if (princessData && currentStage < princessData.stages.length - 1) {
+            setCurrentStage(s=>s+1); setCurrentQ(0); setScreen('stageIntro');
+          } else {
+            setScreen('results');
+          }
+        }, 2200);
+      },[feedbackState, stageData, currentQ, currentStage, princessData]);
+
+      const handleRestart = useCallback(()=>{
+        setPrincess(null); setCurrentStage(0); setCurrentQ(0);
+        setScore(0); setTotalAnswered(0); setFeedbackState(null); setUserName(''); setScreen('welcome');
+      },[]);
+
+      const handleReplay = useCallback(()=>{
+        setCurrentStage(0); setCurrentQ(0); setScore(0); setTotalAnswered(0);
+        setFeedbackState(null); setScreen('stageIntro');
+      },[]);
+
+      const handleBack = useCallback(()=>{
+        switch(screen) {
+          case 'name':
+            setScreen('welcome');
+            break;
+          case 'princess':
+            setScreen('name');
+            break;
+          case 'stageIntro':
+            if (currentStage > 0) {
+              setCurrentStage(s => s - 1);
+              setCurrentQ(0);
+              setFeedbackState(null);
+              // stay on stageIntro so user sees previous stage card
+            } else {
+              setPrincess(null);
+              setScore(0); setTotalAnswered(0); setCurrentQ(0);
+              setScreen('princess');
+            }
+            break;
+          case 'question':
+            setCurrentQ(0);
+            setFeedbackState(null);
+            setScreen('stageIntro');
+            break;
+          case 'results':
+            setPrincess(null);
+            setScore(0); setTotalAnswered(0); setCurrentStage(0); setCurrentQ(0);
+            setScreen('princess');
+            break;
+          default: break;
+        }
+      }, [screen, currentStage]);
+
+      return (
+        <div className="min-h-screen relative" style={{background:bg, transition:'background 1s ease'}}>
+          <SparkleBackground theme={theme} />
+          <CursorTrail theme={theme} />
+
+          {screen === 'question' && (
+            <div className="fixed top-4 left-0 right-0 z-40 flex justify-center px-4">
+              <ProgressWand answered={totalAnswered} total={TOTAL_QUESTIONS} theme={theme} />
+            </div>
+          )}
+
+          <AnimatePresence exitBeforeEnter>
+            {screen==='welcome' && <WelcomeScreen key="welcome" onStart={()=>setScreen('name')} />}
+
+            {screen==='name' && <NameEntry key="name" onBack={handleBack} onSubmit={name=>{ setUserName(name); setScreen('princess'); }} />}
+
+            {screen==='princess' && (
+              <PrincessSelection key="princess" userName={userName} onSelect={handlePrincessSelect} onBack={handleBack} />
+            )}
+
+            {screen==='stageIntro' && stageData && (
+              <StageIntro key={`stage-${currentStage}`} stage={stageData}
+                stageNumber={currentStage+1} princess={princess} onContinue={()=>setScreen('question')} onBack={handleBack} />
+            )}
+
+            {screen==='question' && stageData && stageData.questions[currentQ] && (
+              <QuestionCard key={`q-${currentStage}-${currentQ}`}
+                question={stageData.questions[currentQ]}
+                questionNumber={totalAnswered+1} totalQuestions={TOTAL_QUESTIONS}
+                onAnswer={handleAnswer} feedbackState={feedbackState}
+                theme={theme} stageName={stageData.name} onBack={handleBack} />
+            )}
+
+            {screen==='results' && (
+              <ResultsPage key="results" userName={userName} princess={princess}
+                score={score} total={TOTAL_QUESTIONS}
+                onRestart={handleRestart} onReplay={handleReplay} onBack={handleBack} />
+            )}
+          </AnimatePresence>
+        </div>
+      );
+    }
+
+    /* =========================================================
+       MOUNT
+    ========================================================= */
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
